@@ -1,0 +1,152 @@
+import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+import { Loader, MessageSquare, Mail, Lock } from 'lucide-react';
+import { useAuthStore } from '../store/useAuthStore';
+import FloatingLabelInput from './FloatingLabelInput';
+import { Link } from 'react-router-dom';
+import { Button } from './ui/Button';
+
+const FOOTER_TEXTS = [
+  "New to Chat? Create an account now",
+  "Ready to join the community? Sign up here",
+  "Start your journey with us today",
+  "Connect with friends in seconds"
+];
+
+const LoginForm = () => {
+  const [loginData, setLoginData] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [footerText, setFooterText] = useState("");
+
+  const { login, isLoggingIn } = useAuthStore();
+
+  useEffect(() => {
+    const randomText = FOOTER_TEXTS[Math.floor(Math.random() * FOOTER_TEXTS.length)];
+    setFooterText(randomText);
+  }, []);
+
+  const validateEmail = (email) => /\S+@\S+\.\S+/.test(email);
+
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    const newErrors = {};
+
+    if (!loginData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!validateEmail(loginData.email)) {
+      newErrors.email = 'Please enter a valid email';
+    }
+
+    if (!loginData.password) {
+      newErrors.password = 'Password is required';
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
+    await login(loginData);
+  };
+
+  return (
+    <motion.div
+      layoutId="auth-card"
+      className='w-full max-w-lg p-8 sm:p-12 bg-card rounded-[2.5rem] border border-border shadow-sm relative overflow-hidden my-auto'
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.5 }}>
+      
+      {/* Header */}
+      <div className='mb-10 flex flex-col items-center text-center'>
+        <motion.div 
+          className='size-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20 shadow-sm'
+          animate={{
+            rotate: [0, -10, 10, -10, 10, 0],
+          }}
+          transition={{
+            duration: 0.5,
+            repeat: Infinity,
+            repeatDelay: 3
+          }}>
+          <MessageSquare className='size-7 text-primary' />
+        </motion.div>
+
+        <h2 className='text-3xl font-bold mb-3 text-foreground tracking-tight'>
+          Welcome Back
+        </h2>
+
+        <p className='text-foreground/60 text-sm font-medium leading-relaxed max-w-xs'>
+          Sign in to continue your conversations and stay connected with your community
+        </p>
+      </div>
+
+      {/* Form */}
+      <form onSubmit={handleLoginSubmit} className='space-y-4'>
+        <FloatingLabelInput
+          type='email'
+          label='Email Address'
+          placeholder='willokLikk@gmail.com'
+          value={loginData.email}
+          onChange={(e) =>
+            setLoginData({ ...loginData, email: e.target.value })
+          }
+          error={errors.email}
+          icon={Mail}
+          variant="glass"
+          required
+        />
+
+        <FloatingLabelInput
+          type='password'
+          label='Password'
+          placeholder='••••••••••••••••'
+          value={loginData.password}
+          onChange={(e) =>
+            setLoginData({ ...loginData, password: e.target.value })
+          }
+          error={errors.password}
+          icon={Lock}
+          showPasswordToggle
+          isPasswordVisible={showPassword}
+          onPasswordToggle={() => setShowPassword(!showPassword)}
+          variant="glass"
+          required
+        />
+
+        <Button
+          type='submit'
+          disabled={isLoggingIn}
+          className='w-full mt-4'>
+          {isLoggingIn ? (
+            <div className='flex items-center justify-center gap-2'>
+              <Loader className='size-5 animate-spin' />
+              <span>Signing in...</span>
+            </div>
+          ) : (
+            'Sign In'
+          )}
+        </Button>
+      </form>
+
+      {/* Footer */}
+      <div className='mt-10 pt-8 border-t border-foreground/5'>
+        <p className='text-center text-xs text-foreground/50 mb-4 font-medium'>
+          {footerText}
+        </p>
+
+        <Link to='/signup' className='block'>
+          <Button
+            variant="outline"
+            className='w-full'>
+            Create Account
+          </Button>
+        </Link>
+      </div>
+    </motion.div>
+  );
+};
+
+export default LoginForm;

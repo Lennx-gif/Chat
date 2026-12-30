@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="can-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#302049" />
+      <stop offset="100%" stop-color="#10121f" />
+    </linearGradient>
+    <linearGradient id="can-mark" x1="12" y1="12" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0abfc" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <linearGradient id="can-accent" x1="36" y1="36" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#can-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+  <path d="M13 18.5C13 15.46 15.46 13 18.5 13h21C42.54 13 45 15.46 45 18.5v14c0 3.04-2.46 5.5-5.5 5.5H26l-8 6.5V38a5.5 5.5 0 0 1-5-5.48V18.5Z" fill="url(#can-mark)" />
+  <circle cx="21.5" cy="25.5" r="2.3" fill="#20182d" />
+  <circle cx="29" cy="25.5" r="2.3" fill="#20182d" />
+  <circle cx="36.5" cy="25.5" r="2.3" fill="#20182d" />
+  <path d="M35 37.5c0-2.49 2.01-4.5 4.5-4.5H48c2.49 0 4.5 2.01 4.5 4.5v6c0 2.49-2.01 4.5-4.5 4.5v4l-5.2-4H39.5c-2.49 0-4.5-2.01-4.5-4.5v-6Z" fill="url(#can-accent)" stroke="#1b1530" stroke-width="2" stroke-linejoin="round" />
+</svg>
