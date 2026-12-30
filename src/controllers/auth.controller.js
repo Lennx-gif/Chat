@@ -62,11 +62,16 @@ export const signup = async(req,res) => {
 export const login = (req,res) => {
     const {email, password} = req.body;
     // Validate the input
-    if(!email || !password) {
+    if(
+        !email ||
+        !password ||
+        typeof email !== "string" ||
+        typeof password !== "string"
+    ) {
         return res.status(400).json({message: "Please fill all the fields"});
     }
     // Check if the user exists
-    User.findOne({email})
+    User.findOne({ email: { $eq: email } })
         .then(async(user) => {
             if(!user) {
                 return res.status(400).json({message: "Invalid credentials"});
